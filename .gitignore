@@ -1,0 +1,21 @@
+# Environment & Secret Files
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Production Builds
+dist/
+build/
+
+# IDE & Editor Configs
+.vscode/
+.idea/
+
+# System & OS Files
+.DS_Store
+Thumbs.db
+*.log
