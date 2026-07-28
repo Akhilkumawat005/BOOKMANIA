@@ -1,15 +1,17 @@
-# 📚 MERN Stack Online Bookstore
+# 📚 MERN Stack Online Bookstore — BOOK MANIA
 
-A full-stack e-commerce web application built using the MERN stack (MongoDB, Express, React, Node.js) featuring secure user authentication, interactive dynamic cart management, and order processing.
+A full-stack e-commerce web application built using the MERN stack (MongoDB, Express, React, Node.js) featuring secure user authentication, interactive dynamic cart management, real-time catalog search, and order processing.
 
 ---
 
 ## 🚀 Features
 * **User Authentication:** Secure registration and login using encrypted passwords (`bcryptjs`) and JSON Web Tokens (JWT).
-* **Dynamic Catalog:** Fetches live book inventory from a MongoDB database via asynchronous REST API endpoints.
-* **Shopping Cart & Checkout:** Real-time cart calculations and server-side validated order transactions.
+* **Dynamic Catalog:** Fetches live book inventory from a MongoDB database via asynchronous REST API endpoints with ratings, badges, and discount pricing.
+* **Instant Search & Category Filters:** Real-time search by title or author, with category filtering across *Frontend, Backend, AI & ML, System Design, and Bestsellers*.
+* **Shopping Cart & Checkout:** Real-time cart calculations inside an interactive slide-over drawer, wishlist toggling, and server-side validated order transactions.
+* **Admin Inventory Portal:** Add new books directly from the web interface to update the live MongoDB database collection.
 * **Order History:** Authenticated users can view their permanent invoice records.
-* **Responsive UI:** Modern React interface powered by Vite and `react-toastify` popups.
+* **Responsive UI:** Modern dark-themed React interface powered by Vite and `react-toastify` popups.
 
 ---
 
@@ -21,15 +23,22 @@ A full-stack e-commerce web application built using the MERN stack (MongoDB, Exp
 
 ---
 
-## 💻 How to Run Locally
+## 📁 Project Structure
 
-### Prerequisites
-* [Node.js](https://nodejs.org/) installed
-* [MongoDB Community Server](https://www.mongodb.com/try/download/community) running locally
-
-### Setup Instructions
-
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/Akhilkumawat005/mern-bookstore.git](https://github.com/Akhilkumawat005/mern-bookstore.git)
-   cd mern-bookstore
+```text
+mern-bookstore/
+├── backend/
+│   ├── models/          # Mongoose Schemas (Book.js, User.js, Order.js)
+│   ├── .env.example     # Environment variables template
+│   ├── .gitignore       # Backend ignored files
+│   ├── package.json
+│   └── server.js        # Express application entry point
+│
+└── frontend/
+    ├── src/
+    │   ├── App.jsx      # Main application component & state
+    │   ├── index.css    # Global dark mode styling
+    │   └── main.jsx     # Vite DOM entry point
+    ├── .gitignore       # Frontend ignored files
+    ├── package.json
+    └── vite.config.js
