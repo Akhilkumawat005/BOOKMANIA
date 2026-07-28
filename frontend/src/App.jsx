@@ -11,11 +11,13 @@ function App() {
   const [wishlist, setWishlist] = useState([]);
   const [orders, setOrders] = useState([]);
   
-  // Auth & View
+  // Auth & View States
   const [user, setUser] = useState(localStorage.getItem('username') || null);
+  const [isRegisterMode, setIsRegisterMode] = useState(false); // Toggle between Login & Register
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [showLogin, setShowLogin] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const [view, setView] = useState('store'); // 'store' | 'orders'
 
   // Cart Drawer State
@@ -51,18 +53,32 @@ function App() {
       .catch(error => console.error('Error fetching inventory:', error));
   };
 
-  // Auth Handlers
-  const handleLogin = (e) => {
+  // --- Auth Handlers (Login & Register) ---
+  const handleAuthSubmit = (e) => {
     e.preventDefault();
-    axios.post('http://localhost:5000/api/auth/login', { email, password })
-      .then(res => {
-        localStorage.setItem('token', res.data.token);
-        localStorage.setItem('username', res.data.username);
-        setUser(res.data.username);
-        setShowLogin(false);
-        toast.success(`Welcome back to Book Mania, ${res.data.username}! 👋`);
-      })
-      .catch(err => toast.error(err.response?.data?.message || 'Login failed'));
+
+    if (isRegisterMode) {
+      // Create Account Endpoint Call
+      axios.post('http://localhost:5000/api/auth/register', { username, email, password })
+        .then(res => {
+          toast.success(res.data.message || 'Account created successfully!');
+          setIsRegisterMode(false); // Switch to login tab after success
+          setPassword('');
+        })
+        .catch(err => toast.error(err.response?.data?.message || 'Registration failed'));
+    } else {
+      // Login Endpoint Call
+      axios.post('http://localhost:5000/api/auth/login', { email, password })
+        .then(res => {
+          localStorage.setItem('token', res.data.token);
+          localStorage.setItem('username', res.data.username);
+          setUser(res.data.username);
+          setShowAuthModal(false);
+          setPassword('');
+          toast.success(`Welcome back to Book Mania, ${res.data.username}! 👋`);
+        })
+        .catch(err => toast.error(err.response?.data?.message || 'Login failed'));
+    }
   };
 
   const handleLogout = () => {
@@ -102,7 +118,7 @@ function App() {
       .catch(() => toast.error("Failed to add book to inventory."));
   };
 
- // Cart & Wishlist Handlers
+  // Cart & Wishlist Handlers
   const addToCart = (book) => {
     setCart(prev => {
       const idx = prev.findIndex(item => item._id === book._id);
@@ -113,9 +129,8 @@ function App() {
       }
       return [...prev, { ...book, quantity: 1 }];
     });
-    // Removed toast popup and setIsCartOpen(true) so no popups open on click
   };
-  
+
   const toggleWishlist = (book) => {
     if (wishlist.some(item => item._id === book._id)) {
       setWishlist(wishlist.filter(item => item._id !== book._id));
@@ -266,7 +281,7 @@ function App() {
                 <button onClick={handleLogout} style={{ background: '#ef4444', color: 'white', border: 'none', padding: '8px 16px', borderRadius: '20px', fontSize: '12px', fontWeight: '700', cursor: 'pointer' }}>Logout</button>
               </div>
             ) : (
-              <button onClick={() => setShowLogin(true)} style={{ background: '#2563eb', color: 'white', border: 'none', padding: '9px 20px', borderRadius: '20px', fontWeight: '800', fontSize: '13px', cursor: 'pointer' }}>Sign In</button>
+              <button onClick={() => setShowAuthModal(true)} style={{ background: '#2563eb', color: 'white', border: 'none', padding: '9px 20px', borderRadius: '20px', fontWeight: '800', fontSize: '13px', cursor: 'pointer' }}>Sign In / Register</button>
             )}
           </div>
         </div>
@@ -445,8 +460,8 @@ function App() {
                 <button 
                   onClick={() => {
                     if (!user) {
-                      toast.warn("Please sign in first!");
-                      setShowLogin(true);
+                      toast.warn("Please sign in or create an account first!");
+                      setShowAuthModal(true);
                       return;
                     }
                     setShowPaymentModal(true);
@@ -522,15 +537,66 @@ function App() {
         </div>
       )}
 
-      {/* Modals: Auth */}
-      {showLogin && (
+      {/* Modals: Authentication (Sign In & Create Account Toggle) */}
+      {showAuthModal && (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0, 0, 0, 0.75)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1100 }}>
-          <form onSubmit={handleLogin} style={{ backgroundColor: '#1e293b', padding: '32px', borderRadius: '16px', width: '340px', display: 'flex', flexDirection: 'column', gap: '16px', border: '1px solid #334155' }}>
-            <h3 style={{ margin: 0, color: '#38bdf8', fontSize: '20px', fontWeight: '800' }}>Sign In to Book Mania</h3>
-            <input type="email" placeholder="Email Address" value={email} onChange={e => setEmail(e.target.value)} required style={{ padding: '12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '8px', color: 'white', fontSize: '13px' }} />
-            <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required style={{ padding: '12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '8px', color: 'white', fontSize: '13px' }} />
-            <button type="submit" style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', padding: '12px', borderRadius: '8px', fontWeight: '800', fontSize: '13px', cursor: 'pointer' }}>Login Account</button>
-            <button type="button" onClick={() => setShowLogin(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '12px', fontWeight: '700' }}>Cancel</button>
+          <form onSubmit={handleAuthSubmit} style={{ backgroundColor: '#1e293b', padding: '32px', borderRadius: '16px', width: '360px', display: 'flex', flexDirection: 'column', gap: '16px', border: '1px solid #334155' }}>
+            
+            {/* Tab Toggle */}
+            <div style={{ display: 'flex', borderBottom: '1px solid #334155', paddingBottom: '12px', gap: '15px' }}>
+              <button 
+                type="button" 
+                onClick={() => setIsRegisterMode(false)} 
+                style={{ background: 'none', border: 'none', color: !isRegisterMode ? '#38bdf8' : '#94a3b8', fontSize: '18px', fontWeight: '800', cursor: 'pointer' }}
+              >
+                Sign In
+              </button>
+              <button 
+                type="button" 
+                onClick={() => setIsRegisterMode(true)} 
+                style={{ background: 'none', border: 'none', color: isRegisterMode ? '#38bdf8' : '#94a3b8', fontSize: '18px', fontWeight: '800', cursor: 'pointer' }}
+              >
+                Create Account
+              </button>
+            </div>
+
+            {/* Username Field (Only visible when Registering) */}
+            {isRegisterMode && (
+              <input 
+                type="text" 
+                placeholder="Full Name / Username" 
+                value={username} 
+                onChange={e => setUsername(e.target.value)} 
+                required 
+                style={{ padding: '12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '8px', color: 'white', fontSize: '13px' }} 
+              />
+            )}
+
+            <input 
+              type="email" 
+              placeholder="Email Address" 
+              value={email} 
+              onChange={e => setEmail(e.target.value)} 
+              required 
+              style={{ padding: '12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '8px', color: 'white', fontSize: '13px' }} 
+            />
+
+            <input 
+              type="password" 
+              placeholder="Password" 
+              value={password} 
+              onChange={e => setPassword(e.target.value)} 
+              required 
+              style={{ padding: '12px', background: '#0f172a', border: '1px solid #334155', borderRadius: '8px', color: 'white', fontSize: '13px' }} 
+            />
+
+            <button type="submit" style={{ backgroundColor: '#2563eb', color: 'white', border: 'none', padding: '12px', borderRadius: '8px', fontWeight: '800', fontSize: '13px', cursor: 'pointer' }}>
+              {isRegisterMode ? 'Create Account' : 'Login Account'}
+            </button>
+
+            <button type="button" onClick={() => setShowAuthModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer', fontSize: '12px', fontWeight: '700' }}>
+              Cancel
+            </button>
           </form>
         </div>
       )}
