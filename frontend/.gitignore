@@ -7,10 +7,9 @@ dist-ssr/
 build/
 
 # Local Environment Overrides
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env
+.env.*
+!.env.example
 
 # Editor & System Files
 .DS_Store

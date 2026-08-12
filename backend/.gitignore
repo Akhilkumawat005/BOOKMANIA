@@ -1,7 +1,6 @@
 # Environment & Secret Credentials
 .env
-.env.local
-.env.production
+.env.*
 !.env.example
 
 # Dependencies
