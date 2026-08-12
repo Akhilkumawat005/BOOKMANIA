@@ -1,44 +1,80 @@
-# 📚 MERN Stack Online Bookstore — BOOK MANIA
+# 📚 BOOKMANIA - Full-Stack Engineering & Tech Bookstore
 
-A full-stack e-commerce web application built using the **MERN stack** (MongoDB, Express, React, Node.js) featuring secure user registration/login authentication, interactive cart management, real-time catalog search, an Admin inventory portal, and database-driven order processing.
+BOOKMANIA is a modern, responsive web application built using the MERN stack (MongoDB, Express.js, React, Node.js) and styled with Tailwind CSS. The platform enables users to explore tech books, manage their cart, place orders, and manage books through an administrative workflow.
 
 ---
 
-## 🚀 Features
-* **User Authentication:** Secure registration (`POST /api/auth/register`) and login (`POST /api/auth/login`) using encrypted passwords (`bcryptjs`) and session management via JSON Web Tokens (`jwt`).
-* **Dynamic Catalog:** Fetches live book inventory asynchronously from MongoDB via RESTful API routes with star ratings, badges (`NEW`, `BESTSELLER`, `HOT`), original pricing, and discount prices.
-* **Instant Search & Category Filters:** Real-time client-side filter by title, author, or tech domain across *Frontend, Backend, AI & ML, System Design, and Bestsellers*.
-* **Shopping Cart & Checkout:** Interactive slide-over drawer with quantity controls, item removal, wishlist bookmarking, and real-time subtotal calculation.
-* **Admin Inventory Portal:** Modal interface enabling store administrators to directly insert new book titles, prices, categories, and cover images into the database.
-* **Order History:** Authenticated users can review past transactional records and order reference invoices tied directly to their MongoDB user ID.
-* **Responsive UI:** Modern obsidian-dark theme built with React, CSS Flexbox/Grid, glassmorphism headers, and non-blocking `react-toastify` alerts.
+## 🚀 Live Links
+
+- **Frontend Application (Vercel):** https://bookmania-nine.vercel.app/
+- **Backend API (Render):** [https://bookmania-yesl.onrender.com](https://bookmania-yesl.onrender.com)
+
+---
+
+## ✨ Features
+
+- **User Authentication:** Secure registration and login using JSON Web Tokens (JWT) and hashed passwords.
+- **Dynamic Catalog:** Browse books by tech categories (System Architecture, AI/ML, Web Dev) with live database integration.
+- **Cart & Order Workflow:** Add/remove items, manage quantities, and place test orders seamlessly.
+- **Admin Management:** Dedicated interface/API endpoints to add, update, and remove book items.
+- **Responsive UI:** Clean, dark-mode inspired design optimized for mobile, tablet, and desktop screens.
 
 ---
 
 ## 🛠️ Tech Stack
-* **Frontend:** React.js, Vite, Axios, React Toastify, Inline CSS3 (Flexbox & Grid)
-* **Backend:** Node.js, Express.js Framework
-* **Database:** MongoDB Community Server / MongoDB Compass, Mongoose ODM
-* **Authentication:** JSON Web Tokens (`jsonwebtoken`), Bcrypt Password Hashing (`bcryptjs`), CORS (`cors`)
+
+- **Frontend:** React, Vite, Tailwind CSS, Axios, Lucide React
+- **Backend:** Node.js, Express.js, JSON Web Tokens (JWT), Cors, Dotenv
+- **Database:** MongoDB Atlas (Mongoose ODM)
+- **Deployment:** Vercel (Frontend), Render (Backend API), MongoDB Atlas (Cloud DB)
 
 ---
 
-## 📁 Project Structure
+## ⚙️ Local Development Setup
 
-```text
-mern-bookstore/
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+)
+- [Git](https://git-scm.com/)
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/Akhilkumawat005/BOOKMANIA.git](https://github.com/Akhilkumawat005/BOOKMANIA.git)
+cd BOOKMANIA
+
+1. Configure & Start Backend
+cd backend
+npm install
+
+Create a .env file inside the backend/ folder:
+PORT=5000
+MONGO_URI=your_mongodb_atlas_connection_string
+JWT_SECRET=your_secret_jwt_key
+
+Run the backend server:
+npm start
+
+2. Configure & Start Frontend
+Open a new terminal tab:
+cd frontend
+npm install
+
+Create a .env file inside the frontend/ folder:
+VITE_API_URL=http://localhost:5000
+
+Run the frontend dev server:
+npm run dev
+
+📁 Repository Structure
+Plaintext
+BOOKMANIA/
 ├── backend/
-│   ├── models/          # Mongoose Schemas (Book.js, User.js, Order.js)
-│   ├── .env.example     # Environment variables template
-│   ├── .gitignore       # Backend ignored files
-│   ├── package.json
-│   └── server.js        # Express application entry point
-│
-└── frontend/
-    ├── src/
-    │   ├── App.jsx      # Main application component & state
-    │   ├── index.css    # Global dark mode styling
-    │   └── main.jsx     # Vite DOM entry point
-    ├── .gitignore       # Frontend ignored files
-    ├── package.json
-    └── vite.config.js
+│   ├── models/         # Mongoose DB Schemas (Book, User, Order)
+│   ├── routes/         # Express API Route Handlers
+│   ├── middleware/     # JWT Auth & Error Handling
+│   ├── .env.example    # Environment variable template
+│   └── server.js       # Entry point for Express API
+├── frontend/
+│   ├── src/            # React Components, Pages, & Context
+│   ├── .env.example    # Environment variable template
+│   └── vite.config.js  # Vite configuration
+└── README.md           # Project documentation
