@@ -1,23 +1,37 @@
-# Environment & Secret Files
+# ==========================================
+# 1. Environment & Secret Credentials
+# ==========================================
 .env
 .env.*
 !.env.example
 
-# Dependencies
+# ==========================================
+# 2. Dependencies (Node.js & Modules)
+# ==========================================
 node_modules/
 **/node_modules/
 
-# Production Builds
+# ==========================================
+# 3. Production Build Outputs
+# ==========================================
 dist/
+dist-ssr/
 build/
 **/dist/
 **/build/
 
-# IDE & Editor Configs
+# ==========================================
+# 4. Logs & Debugging
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# ==========================================
+# 5. IDE, Editors & System Files
+# ==========================================
 .vscode/
 .idea/
-
-# System & OS Files
 .DS_Store
 Thumbs.db
-*.log
