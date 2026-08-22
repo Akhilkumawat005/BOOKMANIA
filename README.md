@@ -65,7 +65,7 @@ Run the frontend dev server:
 npm run dev
 
 📁 Repository Structure
-Plaintext
+
 BOOKMANIA/
 ├── backend/
 │   ├── models/         # Mongoose DB Schemas (Book, User, Order)
